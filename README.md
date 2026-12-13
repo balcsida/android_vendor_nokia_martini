@@ -94,7 +94,7 @@ out.
 - [KorelisLabs/lumia-1520-mainline](https://github.com/KorelisLabs/lumia-1520-mainline)
   (HEAD `04f8972`) — list of the MSM8974 Lumia firmware images and
   `tools/pil-split.py`, used by the kit to split them into `.mdt`/`.bNN`.
-- Markynose (Mark Buchok), [lumia930-linux](https://github.com/Markynose/lumia930-linux)
+- Markynose (Mark Buchok), lumia930-linux (the repository is no longer online)
   — Lumia 930 hardware notes.
 - [WPinternals](https://github.com/ReneLergner/WPinternals) (René Lergner,
   HeathCliff) — mass storage access used to extract the files from the phone.

@@ -2,7 +2,7 @@
 
 Proprietary files for the LineageOS 18.1 port.
 
-**Status: not booted — the device is not available yet.**
+**Status: used by the released builds, which run on a real Lumia 930 (RM-1045).**
 
 As on the Lumia 950 XL vendor, the firmware of the 930 is included, so the
 ROM zip is self-sufficient. Phone-specific data (MAC addresses, the Wi-Fi

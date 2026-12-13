@@ -143,11 +143,12 @@ sys32="$src/stock/Windows/system32"
 cp -p "$sys32/qcwlan8974cfg.dat" "$fw/wlan/prima/WCNSS_cfg.dat"
 
 # Audio calibration (ACDB) of the phone, under the MTP names that
-# libacdbloader opens on msm8974.
+# libacdbloader opens on msm8974, with the default Windows Phone app types
+# renamed to the one that loader asks for (tools/acdb-apptype.py).
 for a in Bluetooth Codec General Global Handset Hdmi Headset Speaker; do
 	if [ -f "$sys32/${a}_cal_8974.acdb" ]; then
-		cp -p "$sys32/${a}_cal_8974.acdb" \
-			"$out/system/etc/acdbdata/MTP/MTP_${a}_cal.acdb"
+		python3 -I "$here/tools/acdb-apptype.py" "$sys32/${a}_cal_8974.acdb" \
+			"$out/system/etc/acdbdata/MTP/MTP_${a}_cal.acdb" >/dev/null
 	fi
 done
 

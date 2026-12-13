@@ -37,6 +37,22 @@ PIL loaders want them.
 The modem and MBA images are SSD-encrypted, as on the 1520: the kernel
 decrypts them on the phone with the keys of its own `SSD` partition.
 
+### Audio calibration (ACDB)
+
+The Windows Phone ACDB files index the audio processing calibration by app
+type `0x11134`-`0x1113F` (`DEFAULT_RX`/`DEFAULT_TX` first, then `MOVIE_*` and
+the others), while the msm8974 `libacdbloader` asks for `0x11130` for every
+device. With the files as they come from Windows every lookup fails with
+`-8`: no ADM/ASM topology and no calibration reach the ADSP, so the
+microphones record about 6 dB lower and the loudspeaker plays without its
+tuning. `tools/acdb-apptype.py` renames `DEFAULT_RX`/`DEFAULT_TX` to
+`0x11130` in the calibration tables, in the per-device app type → ADM
+topology lists (property `0x113AD`) and in the global app type → ASM topology
+list (`0x113AE`, `ASTMLUT0`); nothing else changes (one byte per entry, same
+table order). The committed files are already converted and
+`extract-local.sh` converts the phone's own files the same way. Voice
+calibration does not use app types and is unchanged.
+
 These files are the property of Microsoft, Nokia and Qualcomm and are
 redistributed as on the other Lumia Android vendor trees, only to run Android
 on the phones they were made for.
